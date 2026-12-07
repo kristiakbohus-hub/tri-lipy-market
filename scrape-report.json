@@ -1,102 +1,105 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "mode": "rolling",
- "day_index": 0,
+ "day_index": 1,
  "sources": {
   "bazos": {
-   "pages": 147,
-   "rows": 4886,
+   "pages": 144,
+   "rows": 4672,
    "errors": 0,
-   "newest_pages": 24,
-   "new": 133,
+   "newest_pages": 20,
+   "new": 115,
    "page_size": 40,
-   "seconds": 936,
+   "seconds": 942,
    "error_rate": 0.0,
    "reverify": {
-    "checked": 300,
-    "gone": 4,
-    "alive": 296,
-    "errors": 0
+    "checked": 167,
+    "gone": 21,
+    "alive": 145,
+    "errors": 1
    }
   },
   "nehnutelnosti": {
-   "pages": 541,
-   "rows": 14269,
+   "pages": 446,
+   "rows": 11416,
    "seen": 0,
    "errors": 0,
    "blocked": null,
-   "capped": [],
-   "seconds": 2786,
+   "capped": [
+    "Bratislava II/byty/predaj: 1162",
+    "Dunajská Streda/domy/predaj: 1112"
+   ],
+   "seconds": 3136,
    "error_rate": 0.0
   },
   "reality": {
-   "pages": 106,
-   "rows": 164,
+   "pages": 99,
+   "rows": 85,
    "errors": 0,
    "capped": [
-    "pozemky: 12451",
-    "domy: 14423",
-    "byty: 16070"
+    "pozemky: 12457",
+    "domy: 14433",
+    "byty: 16039"
    ],
-   "seen": 2319,
-   "new": 63,
-   "via_nehnutelnosti": 2319,
-   "seconds": 342,
+   "seen": 2236,
+   "new": 56,
+   "via_nehnutelnosti": 2235,
+   "seconds": 507,
    "error_rate": 0.0
   },
   "topreality": {
-   "pages": 822,
-   "rows": 12192,
+   "pages": 820,
+   "rows": 12199,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "kraj_pages": 344,
-   "kraj_rows": 5431,
-   "seconds": 1947,
+   "kraj_pages": 343,
+   "kraj_rows": 5419,
+   "seconds": 2642,
    "error_rate": 0.0
   },
   "zoznamrealit": {
-   "pages": 146,
-   "rows": 4,
+   "pages": 144,
+   "rows": 6,
    "seen": 760,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "detail": 300,
-   "kraj_pages": 75,
-   "kraj_new": 274,
-   "seconds": 865,
+   "detail": 238,
+   "kraj_pages": 74,
+   "kraj_new": 278,
+   "stopped": "časový strop — zvyšok obmeny v ďalšom behu",
+   "seconds": 873,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-06T10:46:31+00:00",
- "active_listings": 61670,
- "seen_today": 34227,
- "new_today": 866,
+ "started_at": "2026-12-07T11:59:05+00:00",
+ "active_listings": 61558,
+ "seen_today": 30877,
+ "new_today": 930,
  "by_source_active": {
-  "bazos": 52826,
-  "nehnutelnosti": 57706,
-  "reality": 5100,
-  "topreality": 57649,
-  "zoznamrealit": 2769
+  "bazos": 52617,
+  "nehnutelnosti": 57297,
+  "reality": 4201,
+  "topreality": 58204,
+  "zoznamrealit": 2753
  },
- "seconds": 7896,
- "finished_at": "2026-12-06T12:58:08+00:00",
- "chunks": 12,
+ "seconds": 8720,
+ "finished_at": "2026-12-07T14:24:25+00:00",
+ "chunks": 11,
  "problems": [],
  "info": [
-  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných"
+  "nehnutelnosti: portál ukáže len časť výsledkov — 2 hľadaní orezaných",
+  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných",
+  "zoznamrealit: zastavené (časový strop — zvyšok obmeny v ďalšom behu) po 144 stranách"
  ],
  "summary": [
-  "bazos: ok · 147 strán · 4886 inzerátov · 0 potvrdených · chybovosť 0.0 % · 15.6 min",
-  "nehnutelnosti: ok · 541 strán · 14269 inzerátov · 0 potvrdených · chybovosť 0.0 % · 46.4 min",
-  "reality: ok · 106 strán · 164 inzerátov · 2319 potvrdených · chybovosť 0.0 % · 5.7 min",
-  "topreality: ok · 822 strán · 12192 inzerátov · 0 potvrdených · chybovosť 0.0 % · 32.5 min",
-  "zoznamrealit: ok · 146 strán · 4 inzerátov · 760 potvrdených · chybovosť 0.0 % · 14.4 min"
+  "bazos: ok · 144 strán · 4672 inzerátov · 0 potvrdených · chybovosť 0.0 % · 15.7 min",
+  "nehnutelnosti: ok · 446 strán · 11416 inzerátov · 0 potvrdených · chybovosť 0.0 % · 52.3 min",
+  "reality: ok · 99 strán · 85 inzerátov · 2236 potvrdených · chybovosť 0.0 % · 8.4 min",
+  "topreality: ok · 820 strán · 12199 inzerátov · 0 potvrdených · chybovosť 0.0 % · 44.0 min",
+  "zoznamrealit: zastavené časovým stropom · 144 strán · 6 inzerátov · 760 potvrdených · chybovosť 0.0 % · 14.6 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-06T13:01:53+00:00",
- "trigger": "schedule"
+ "ok": true
 }
