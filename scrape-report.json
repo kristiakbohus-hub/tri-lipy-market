@@ -1,102 +1,99 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "mode": "rolling",
- "day_index": 2,
+ "day_index": 3,
  "sources": {
   "bazos": {
-   "pages": 143,
-   "rows": 4713,
+   "pages": 136,
+   "rows": 4446,
    "errors": 0,
-   "newest_pages": 22,
-   "new": 121,
+   "newest_pages": 17,
+   "new": 46,
    "page_size": 40,
-   "seconds": 927,
+   "seconds": 855,
    "error_rate": 0.0,
    "reverify": {
     "checked": 300,
-    "gone": 5,
-    "alive": 295,
+    "gone": 24,
+    "alive": 276,
     "errors": 0
    }
   },
   "nehnutelnosti": {
-   "pages": 429,
-   "rows": 11014,
+   "pages": 390,
+   "rows": 9945,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "seconds": 1933,
+   "seconds": 2157,
    "error_rate": 0.0
   },
   "reality": {
-   "pages": 189,
-   "rows": 260,
+   "pages": 186,
+   "rows": 264,
    "errors": 0,
    "capped": [
-    "pozemky: 12454",
-    "domy: 14445",
-    "byty: 16044"
+    "pozemky: 12428",
+    "domy: 14408",
+    "byty: 16063"
    ],
-   "seen": 4258,
-   "new": 95,
-   "via_nehnutelnosti": 4258,
-   "seconds": 593,
+   "seen": 4180,
+   "new": 119,
+   "via_nehnutelnosti": 4180,
+   "seconds": 736,
    "error_rate": 0.0
   },
   "topreality": {
-   "pages": 820,
-   "rows": 12255,
+   "pages": 819,
+   "rows": 12203,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
    "kraj_pages": 343,
-   "kraj_rows": 5423,
-   "seconds": 1874,
+   "kraj_rows": 5432,
+   "seconds": 2252,
    "error_rate": 0.0
   },
   "zoznamrealit": {
-   "pages": 144,
+   "pages": 145,
    "rows": 5,
-   "seen": 761,
+   "seen": 763,
    "errors": 0,
    "blocked": null,
    "capped": [],
    "detail": 300,
-   "kraj_pages": 74,
-   "kraj_new": 275,
-   "seconds": 850,
+   "kraj_pages": 75,
+   "kraj_new": 281,
+   "seconds": 978,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-08T02:42:46+00:00",
- "active_listings": 61322,
- "seen_today": 32605,
- "new_today": 690,
+ "started_at": "2026-12-09T01:31:35+00:00",
+ "active_listings": 61246,
+ "seen_today": 31188,
+ "new_today": 795,
  "by_source_active": {
-  "bazos": 52150,
-  "nehnutelnosti": 57187,
-  "reality": 3939,
-  "topreality": 58097,
-  "zoznamrealit": 2706
+  "bazos": 51786,
+  "nehnutelnosti": 57002,
+  "reality": 3888,
+  "topreality": 58130,
+  "zoznamrealit": 2698
  },
- "seconds": 7181,
- "finished_at": "2026-12-08T04:42:28+00:00",
+ "seconds": 8054,
+ "finished_at": "2026-12-09T03:45:50+00:00",
  "chunks": 11,
  "problems": [],
  "info": [
   "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných"
  ],
  "summary": [
-  "bazos: ok · 143 strán · 4713 inzerátov · 0 potvrdených · chybovosť 0.0 % · 15.4 min",
-  "nehnutelnosti: ok · 429 strán · 11014 inzerátov · 0 potvrdených · chybovosť 0.0 % · 32.2 min",
-  "reality: ok · 189 strán · 260 inzerátov · 4258 potvrdených · chybovosť 0.0 % · 9.9 min",
-  "topreality: ok · 820 strán · 12255 inzerátov · 0 potvrdených · chybovosť 0.0 % · 31.2 min",
-  "zoznamrealit: ok · 144 strán · 5 inzerátov · 761 potvrdených · chybovosť 0.0 % · 14.2 min"
+  "bazos: ok · 136 strán · 4446 inzerátov · 0 potvrdených · chybovosť 0.0 % · 14.2 min",
+  "nehnutelnosti: ok · 390 strán · 9945 inzerátov · 0 potvrdených · chybovosť 0.0 % · 36.0 min",
+  "reality: ok · 186 strán · 264 inzerátov · 4180 potvrdených · chybovosť 0.0 % · 12.3 min",
+  "topreality: ok · 819 strán · 12203 inzerátov · 0 potvrdených · chybovosť 0.0 % · 37.5 min",
+  "zoznamrealit: ok · 145 strán · 5 inzerátov · 763 potvrdených · chybovosť 0.0 % · 16.3 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-08T04:46:06+00:00",
- "trigger": "schedule"
+ "ok": true
 }
