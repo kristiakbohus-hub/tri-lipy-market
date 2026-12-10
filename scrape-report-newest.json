@@ -58,5 +58,8 @@
   "nehnutelnosti: ok · 7 strán · 25 inzerátov · 137 potvrdených · chybovosť 0.0 % · 1.9 min",
   "topreality: ok · 7 strán · 18 inzerátov · 94 potvrdených · chybovosť 0.0 % · 0.3 min"
  ],
- "ok": true
+ "ok": true,
+ "ingested": true,
+ "ingested_at": "2026-12-10T17:19:35+00:00",
+ "trigger": "schedule"
 }
