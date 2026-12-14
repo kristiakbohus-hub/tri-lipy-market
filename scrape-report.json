@@ -1,104 +1,103 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-14",
  "mode": "rolling",
- "day_index": 0,
+ "day_index": 1,
  "sources": {
   "bazos": {
-   "pages": 138,
-   "rows": 4556,
+   "pages": 136,
+   "rows": 4482,
    "errors": 0,
-   "newest_pages": 17,
-   "new": 23,
+   "newest_pages": 16,
+   "new": 20,
    "page_size": 40,
-   "seconds": 897,
+   "seconds": 886,
    "error_rate": 0.0,
    "reverify": {
-    "checked": 166,
-    "gone": 8,
-    "alive": 158,
+    "checked": 300,
+    "gone": 9,
+    "alive": 291,
     "errors": 0
    }
   },
   "nehnutelnosti": {
-   "pages": 532,
-   "rows": 14121,
+   "pages": 440,
+   "rows": 11308,
    "seen": 0,
    "errors": 0,
    "blocked": null,
-   "capped": [],
-   "seconds": 3638,
+   "capped": [
+    "Bratislava II/byty/predaj: 1157",
+    "Dunajská Streda/domy/predaj: 1115"
+   ],
+   "seconds": 1995,
    "error_rate": 0.0
   },
   "reality": {
-   "pages": 157,
-   "rows": 239,
+   "pages": 189,
+   "rows": 248,
    "errors": 0,
    "capped": [
-    "pozemky: 12363",
-    "domy: 14242",
-    "byty: 16019"
+    "pozemky: 12338",
+    "domy: 14221",
+    "byty: 15995"
    ],
-   "seen": 3486,
-   "new": 100,
-   "via_nehnutelnosti": 3486,
-   "seconds": 701,
+   "seen": 4274,
+   "new": 63,
+   "via_nehnutelnosti": 4274,
+   "seconds": 527,
    "error_rate": 0.0
   },
   "topreality": {
-   "pages": 820,
-   "rows": 12311,
+   "pages": 818,
+   "rows": 12241,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
    "kraj_pages": 343,
-   "kraj_rows": 5418,
-   "seconds": 2648,
+   "kraj_rows": 5423,
+   "seconds": 1854,
    "error_rate": 0.0
   },
   "zoznamrealit": {
-   "pages": 90,
-   "rows": 0,
-   "seen": 706,
+   "pages": 144,
+   "rows": 4,
+   "seen": 758,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "detail": 0,
+   "detail": 300,
    "kraj_pages": 74,
-   "kraj_new": 277,
-   "stopped": "časový strop — zvyšok obmeny v ďalšom behu",
-   "seconds": 219,
+   "kraj_new": 278,
+   "seconds": 853,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-13T02:09:07+00:00",
- "active_listings": 61050,
- "seen_today": 34483,
- "new_today": 612,
+ "started_at": "2026-12-14T02:04:40+00:00",
+ "active_listings": 60816,
+ "seen_today": 32474,
+ "new_today": 505,
  "by_source_active": {
-  "bazos": 50182,
-  "nehnutelnosti": 57471,
-  "reality": 4025,
-  "topreality": 58074,
-  "zoznamrealit": 2626
+  "bazos": 49808,
+  "nehnutelnosti": 56995,
+  "reality": 3931,
+  "topreality": 58057,
+  "zoznamrealit": 2630
  },
- "seconds": 8713,
- "finished_at": "2026-12-13T04:34:20+00:00",
- "chunks": 12,
+ "seconds": 7104,
+ "finished_at": "2026-12-14T04:03:03+00:00",
+ "chunks": 11,
  "problems": [],
  "info": [
-  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných",
-  "zoznamrealit: zastavené (časový strop — zvyšok obmeny v ďalšom behu) po 90 stranách"
+  "nehnutelnosti: portál ukáže len časť výsledkov — 2 hľadaní orezaných",
+  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných"
  ],
  "summary": [
-  "bazos: ok · 138 strán · 4556 inzerátov · 0 potvrdených · chybovosť 0.0 % · 14.9 min",
-  "nehnutelnosti: ok · 532 strán · 14121 inzerátov · 0 potvrdených · chybovosť 0.0 % · 60.6 min",
-  "reality: ok · 157 strán · 239 inzerátov · 3486 potvrdených · chybovosť 0.0 % · 11.7 min",
-  "topreality: ok · 820 strán · 12311 inzerátov · 0 potvrdených · chybovosť 0.0 % · 44.1 min",
-  "zoznamrealit: zastavené časovým stropom · 90 strán · 0 inzerátov · 706 potvrdených · chybovosť 0.0 % · 3.6 min"
+  "bazos: ok · 136 strán · 4482 inzerátov · 0 potvrdených · chybovosť 0.0 % · 14.8 min",
+  "nehnutelnosti: ok · 440 strán · 11308 inzerátov · 0 potvrdených · chybovosť 0.0 % · 33.2 min",
+  "reality: ok · 189 strán · 248 inzerátov · 4274 potvrdených · chybovosť 0.0 % · 8.8 min",
+  "topreality: ok · 818 strán · 12241 inzerátov · 0 potvrdených · chybovosť 0.0 % · 30.9 min",
+  "zoznamrealit: ok · 144 strán · 4 inzerátov · 758 potvrdených · chybovosť 0.0 % · 14.2 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-13T04:40:08+00:00",
- "trigger": "schedule"
+ "ok": true
 }
