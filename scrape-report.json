@@ -1,106 +1,101 @@
 {
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "mode": "rolling",
- "day_index": 1,
+ "day_index": 2,
  "sources": {
   "bazos": {
-   "pages": 136,
-   "rows": 4482,
+   "pages": 135,
+   "rows": 4466,
    "errors": 0,
    "newest_pages": 16,
-   "new": 20,
+   "new": 44,
    "page_size": 40,
-   "seconds": 886,
+   "seconds": 880,
    "error_rate": 0.0,
    "reverify": {
-    "checked": 300,
-    "gone": 9,
-    "alive": 291,
-    "errors": 0
+    "checked": 168,
+    "gone": 5,
+    "alive": 162,
+    "errors": 1
    }
   },
   "nehnutelnosti": {
-   "pages": 440,
-   "rows": 11308,
-   "seen": 0,
-   "errors": 0,
-   "blocked": null,
-   "capped": [
-    "Bratislava II/byty/predaj: 1157",
-    "Dunajská Streda/domy/predaj: 1115"
-   ],
-   "seconds": 1995,
-   "error_rate": 0.0
-  },
-  "reality": {
-   "pages": 189,
-   "rows": 248,
-   "errors": 0,
-   "capped": [
-    "pozemky: 12338",
-    "domy: 14221",
-    "byty: 15995"
-   ],
-   "seen": 4274,
-   "new": 63,
-   "via_nehnutelnosti": 4274,
-   "seconds": 527,
-   "error_rate": 0.0
-  },
-  "topreality": {
-   "pages": 818,
-   "rows": 12241,
+   "pages": 429,
+   "rows": 10952,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "kraj_pages": 343,
-   "kraj_rows": 5423,
-   "seconds": 1854,
+   "seconds": 2997,
+   "error_rate": 0.0
+  },
+  "reality": {
+   "pages": 137,
+   "rows": 196,
+   "errors": 0,
+   "capped": [
+    "pozemky: 12417",
+    "domy: 14279",
+    "byty: 16006"
+   ],
+   "seen": 3041,
+   "new": 67,
+   "via_nehnutelnosti": 3041,
+   "seconds": 608,
+   "error_rate": 0.0
+  },
+  "topreality": {
+   "pages": 820,
+   "rows": 12295,
+   "seen": 0,
+   "errors": 0,
+   "blocked": null,
+   "capped": [],
+   "kraj_pages": 344,
+   "kraj_rows": 5431,
+   "seconds": 2749,
    "error_rate": 0.0
   },
   "zoznamrealit": {
    "pages": 144,
-   "rows": 4,
-   "seen": 758,
+   "rows": 2,
+   "seen": 785,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "detail": 300,
+   "detail": 226,
    "kraj_pages": 74,
    "kraj_new": 278,
-   "seconds": 853,
+   "stopped": "časový strop — zvyšok obmeny v ďalšom behu",
+   "seconds": 867,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-14T02:04:40+00:00",
- "active_listings": 60816,
- "seen_today": 32474,
- "new_today": 505,
+ "started_at": "2026-12-15T07:50:44+00:00",
+ "active_listings": 60722,
+ "seen_today": 31145,
+ "new_today": 713,
  "by_source_active": {
-  "bazos": 49808,
-  "nehnutelnosti": 56995,
-  "reality": 3931,
-  "topreality": 58057,
-  "zoznamrealit": 2630
+  "bazos": 49380,
+  "nehnutelnosti": 56845,
+  "reality": 3901,
+  "topreality": 58207,
+  "zoznamrealit": 2621
  },
- "seconds": 7104,
- "finished_at": "2026-12-14T04:03:03+00:00",
+ "seconds": 8709,
+ "finished_at": "2026-12-15T10:15:53+00:00",
  "chunks": 11,
  "problems": [],
  "info": [
-  "nehnutelnosti: portál ukáže len časť výsledkov — 2 hľadaní orezaných",
-  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných"
+  "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných",
+  "zoznamrealit: zastavené (časový strop — zvyšok obmeny v ďalšom behu) po 144 stranách"
  ],
  "summary": [
-  "bazos: ok · 136 strán · 4482 inzerátov · 0 potvrdených · chybovosť 0.0 % · 14.8 min",
-  "nehnutelnosti: ok · 440 strán · 11308 inzerátov · 0 potvrdených · chybovosť 0.0 % · 33.2 min",
-  "reality: ok · 189 strán · 248 inzerátov · 4274 potvrdených · chybovosť 0.0 % · 8.8 min",
-  "topreality: ok · 818 strán · 12241 inzerátov · 0 potvrdených · chybovosť 0.0 % · 30.9 min",
-  "zoznamrealit: ok · 144 strán · 4 inzerátov · 758 potvrdených · chybovosť 0.0 % · 14.2 min"
+  "bazos: ok · 135 strán · 4466 inzerátov · 0 potvrdených · chybovosť 0.0 % · 14.7 min",
+  "nehnutelnosti: ok · 429 strán · 10952 inzerátov · 0 potvrdených · chybovosť 0.0 % · 50.0 min",
+  "reality: ok · 137 strán · 196 inzerátov · 3041 potvrdených · chybovosť 0.0 % · 10.1 min",
+  "topreality: ok · 820 strán · 12295 inzerátov · 0 potvrdených · chybovosť 0.0 % · 45.8 min",
+  "zoznamrealit: zastavené časovým stropom · 144 strán · 2 inzerátov · 785 potvrdených · chybovosť 0.0 % · 14.4 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-14T04:06:45+00:00",
- "trigger": "schedule"
+ "ok": true
 }
