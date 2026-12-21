@@ -38,6 +38,7 @@ OUT = os.path.join(DIR, "market-data.json")
 sys.path.insert(0, DIR)   # portals.py / price_trends.py vedľa skriptu (aj pri `python3 -I`)
 import polite             # noqa: E402 — čestný User-Agent, robots.txt, pauzy (oprava 10)
 import pii                # noqa: E402 — telefóny a e-maily von z verejných súborov (oprava 10)
+import okres_sk           # noqa: E402 — okres inzerátu: úradný zoznam obcí, zahraničie bokom (21. 12. 2026)
 import portals            # noqa: E402 — Blocked / OutOfTime (spoločná politika: blokovanie sa neobchádza)
 from portals import Blocked, OutOfTime  # noqa: E402
 # Do 27. 11. 2026 tu bol User-Agent prehliadača Chrome. Vlastník 28. 11.: žiadne falšovanie prehliadača ani UA.
@@ -707,50 +708,17 @@ def bump_seen(c, source, ext_ids, today):
                   [today, source, *part])
     c.commit()
 
-def _norm_okres(county):
-    o = (county or "").strip()
-    o = re.sub(r"^okres\s+", "", o, flags=re.I)
-    if re.match(r"^Bratislava", o, re.I): o = "Bratislava"
-    elif re.match(r"^Košice", o, re.I) and o != "Košice-okolie": o = "Košice"
-    return o or None
-
-def geocode(c, obec):
-    """Obec → (lat,lng,okres,kraj) cez Nominatim (addressdetails), cache navždy (1 req/s, len raz per obec)."""
-    if not obec: return (None, None, None, None)
-    r = c.execute("SELECT lat,lng,okres,kraj FROM geocode WHERE obec=?", (obec,)).fetchone()
-    if r and (r[2] is not None or r[3] is not None): return (r[0], r[1], r[2], r[3])
-    lat = lng = okres = kraj = None
-    if r: lat, lng = r[0], r[1]   # máme súradnice, dopĺňam len okres/kraj
-    try:
-        import urllib.parse
-        u = "https://nominatim.openstreetmap.org/search?" + urllib.parse.urlencode(
-            {"q": obec + ", Slovensko", "format": "jsonv2", "addressdetails": 1, "limit": 1})
-        req = urllib.request.Request(u, headers={"User-Agent": GEO_UA})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            arr = json.loads(resp.read().decode("utf-8", "replace"))
-            if arr:
-                lat = float(arr[0]["lat"]); lng = float(arr[0]["lon"])
-                ad = arr[0].get("address", {}) or {}
-                okres = _norm_okres(ad.get("district") or ad.get("county") or ad.get("state_district"))
-                kraj = re.sub(r"\s*kraj$", "", (ad.get("region") or ad.get("state") or ""), flags=re.I).strip() or None
-        time.sleep(1.1)   # Nominatim policy
-    except Exception as e:
-        print(f"  geocode fail {obec}: {e}", file=sys.stderr)
-    c.execute("INSERT OR REPLACE INTO geocode(obec,lat,lng,okres,kraj) VALUES(?,?,?,?,?)", (obec, lat, lng, okres, kraj)); c.commit()
-    return (lat, lng, okres, kraj)
-
 def geocode_ok(c, obec, okres, allow_net):
-    """(lat,lng,okres,kraj), počet sieťových dopytov. Pri známom okrese sa hľadá „obec, okres X" (rovnaké
-    názvy obcí v rôznych okresoch); cache kľúč „obec|okres". Bez rozpočtu len z cache."""
-    if not okres:
-        r = c.execute("SELECT lat,lng,okres,kraj FROM geocode WHERE obec=?", (obec,)).fetchone()
-        if r or not allow_net: return (tuple(r) if r else (None, None, None, None)), 0
-        return geocode(c, obec), 1
+    """(lat,lng,okres,kraj), počet sieťových dopytov. Mapová služba dáva LEN polohu, okres nikdy: hľadá sa vždy
+    „obec, okres X" (rovnaké názvy obcí v rôznych okresoch); cache kľúč „obec|okres". Bez okresu sa nehľadá —
+    prvý výsledok na „Chorvátsko, Slovensko" bol v okrese Martin (oprava 21. 12. 2026). Bez rozpočtu len z cache."""
+    if not okres: return (None, None, None, None), 0
     key = f"{obec}|{okres}"
     r = c.execute("SELECT lat,lng,okres,kraj FROM geocode WHERE obec=?", (key,)).fetchone()
     if r: return tuple(r), 0
     r = c.execute("SELECT lat,lng,okres,kraj FROM geocode WHERE obec=?", (obec,)).fetchone()
-    if r and r[0] is not None and (r[2] or "") == okres: return tuple(r), 0   # plain cache sedí s okresom
+    if r and r[0] is not None and ((r[2] or "") == okres or (not r[2] and okres_sk.kanon_okres(obec) == okres)):
+        return tuple(r), 0                       # poloha zo starej cache „obec" sedí s okresom (alebo je to okresné mesto)
     if not allow_net: return (None, None, okres, None), 0
     lat = lng = kraj = None
     try:
@@ -884,16 +852,19 @@ def build_market_data(c, today):
     # počítali zo VŠETKÝCH inzerátov, aké kedy boli videné — aj z mesiace mŕtvych a zmazaných
     # (151 z 300 príležitostí bolo naposledy videných 20. 9.).
     raw = c.execute(
-        "SELECT ptype,deal,obec,area_m2,price_eur,ppm2,first_seen,last_seen,first_price,url,title,source FROM listings "
+        "SELECT ptype,deal,obec,area_m2,price_eur,ppm2,first_seen,last_seen,first_price,url,title,source,okres FROM listings "
         "WHERE ppm2 IS NOT NULL AND obec IS NOT NULL AND removed_at IS NULL AND last_seen >= date(?, ?) "
         "ORDER BY CASE source WHEN 'nehnutelnosti' THEN 0 WHEN 'topreality' THEN 1 WHEN 'reality' THEN 2 ELSE 3 END",
         (today, f"-{ACTIVE_DAYS} day")).fetchall()
     # ten istý inzerát na viacerých portáloch sa ráta raz (obec + typ + výmera ~10 m² + cena ~1 000 €)
     seen_k, rows = set(), []
+    cudzie = 0
     for r in raw:
+        if okres_sk.zahranicny(r[10], r[2], r[12]):      # apartmán v Chorvátsku nepatrí do cien Námestova ani do príležitostí
+            cudzie += 1; continue
         k = _dedup_key(r[2], r[0], r[1], r[3], r[4])
         if k in seen_k: continue
-        seen_k.add(k); rows.append(r)
+        seen_k.add(k); rows.append(r[:12])
     groups = {}
     for pt, dl, obec, area, price, ppm2, fs, ls, fp, url, title, src in rows:
         groups.setdefault((obec, pt, dl), []).append(ppm2)
@@ -932,7 +903,7 @@ def build_market_data(c, today):
     opps.sort(key=lambda o: (o["below_pct"] + o["drop_pct"]), reverse=True)
     return dict(generated=today, index=index, opportunities=opps[:300],
                 meta=dict(generated=today, counts=dict(listings=len(rows), index=len(index), opps=len(opps)),
-                          active_days=ACTIVE_DAYS, dedup_removed=len(raw) - len(rows)))
+                          active_days=ACTIVE_DAYS, dedup_removed=len(raw) - len(rows) - cudzie, zahranicne=cudzie))
 
 def notify_price_alerts(data, limit=10):
     """Telegram alert na NOVÉ cenové pohyby (pokles / výrazne pod mediánom).
@@ -1205,13 +1176,22 @@ def source_summary(name, st):
 
 def write_listings_chunks(c, today, size=3000, keys=None):
     """Všetky dnes videné inzeráty (s lat/lng z geokódu obce) → market-listings-<i>.json chunky.
+    Okres určuje okres_sk.urci() z obce, okresu z portálu a názvu (nie mapová služba): zahraničie = okres „Zahraničie"
+    bez polohy, obec toho istého mena vo viacerých okresoch bez okresu z portálu = prázdny okres aj poloha.
     keys = len tieto (source, ext_id) — ľahký popoludňajší beh zverejní len to, čo sám zapísal (nové inzeráty),
     nie znova celý ranný zber (~60 000 riadkov = zbytočné zápisy do D1).
     Repo je verejné: titulok bez telefónov/e-mailov, adresa inzerátu bez čísla (pii.py, oprava 10)."""
     rows = c.execute("SELECT source,ext_id,url,title,ptype,deal,obec,psc,area_m2,price_eur,ppm2,first_seen,last_seen,first_price,removed_at,okres,kraj FROM listings WHERE last_seen=? OR removed_at=?", (today, today)).fetchall()
     if keys is not None:
         rows = [r for r in rows if (r[0], r[1]) in keys]
-    pairs = sorted({(r[6], r[15]) for r in rows if r[6]}, key=lambda x: (x[0], x[1] or ""))
+    okk = portals.okres_kraj_map()
+    urcene, dovody = [], {}
+    for r in rows:
+        ok, dovod = okres_sk.urci(r[6], r[15], r[3], r[16], okk)
+        if dovod == "portal": ok = re.sub(r"^okres\s+", "", r[15].strip(), flags=re.I)     # „Bratislava II" ostáva (kľúč cache polohy)
+        urcene.append(ok); dovody[dovod] = dovody.get(dovod, 0) + 1
+    print(f"  okresy: {dovody}")
+    pairs = sorted({(r[6], ok) for r, ok in zip(rows, urcene) if r[6] and ok and ok != okres_sk.ZAHRANICIE})
     geo = {}
     budget = int(os.environ.get("GEOCODE_BUDGET", "400"))   # nové dopyty na Nominatim za beh (1/s); zvyšok ďalší deň
     for i, (ob, ok) in enumerate(pairs):
@@ -1221,9 +1201,9 @@ def write_listings_chunks(c, today, size=3000, keys=None):
         budget -= used
         if i and i % 200 == 0: print(f"  geokód obcí {i}/{len(pairs)} (zostáva dopytov {max(budget, 0)})")
     out = []
-    for r in rows:
-        la, ln, g_okres, g_kraj = geo.get((r[6], r[15]), (None, None, None, None))
-        okres, kraj = r[15] or g_okres, r[16] or g_kraj
+    for r, okres in zip(rows, urcene):
+        la, ln, _, g_kraj = geo.get((r[6], okres), (None, None, None, None))
+        kraj = okres_sk.ZAHRANICIE if okres == okres_sk.ZAHRANICIE else (okk.get(okres) or r[16] or g_kraj)
         fp, pr = r[13], r[9]
         drop = round((fp - pr) / fp * 100, 1) if fp and pr and fp > pr else 0
         flags = ["drop"] if drop >= 5 else []

@@ -15,6 +15,8 @@ import json, os, sqlite3, statistics, sys
 from datetime import date, datetime, timedelta
 
 DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, DIR)
+import okres_sk  # noqa: E402  — zahraničné inzeráty nepatria do slovenských trendov
 DB = os.path.join(DIR, "listings.db")
 OUT = os.path.join(DIR, "market-trends.json")
 MIN_N = 3   # min. inzerátov v skupine na medián
@@ -36,13 +38,15 @@ def snapshot(c, day, active_on=None):
     active_on=None → dnešný stav (last_seen=max); inak inzeráty aktívne v daný deň (first_seen<=day<=last_seen)."""
     _ensure(c)
     if active_on is None:
-        rows = c.execute("SELECT obec,ptype,deal,ppm2 FROM listings WHERE ppm2 IS NOT NULL AND obec IS NOT NULL").fetchall()
+        rows = c.execute("SELECT obec,ptype,deal,ppm2,okres,title FROM listings WHERE ppm2 IS NOT NULL AND obec IS NOT NULL").fetchall()
     else:
-        rows = c.execute("""SELECT obec,ptype,deal,ppm2 FROM listings
+        rows = c.execute("""SELECT obec,ptype,deal,ppm2,okres,title FROM listings
                             WHERE ppm2 IS NOT NULL AND obec IS NOT NULL
                               AND first_seen<=? AND last_seen>=?""", (active_on, active_on)).fetchall()
     groups = {}
-    for obec, pt, dl, ppm2 in rows:
+    for obec, pt, dl, ppm2, okres, title in rows:
+        if okres_sk.zahranicny(title, obec, okres):
+            continue
         groups.setdefault((obec, pt, dl), []).append(ppm2)
     n = 0
     for (obec, pt, dl), vals in groups.items():
