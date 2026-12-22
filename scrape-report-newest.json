@@ -1,65 +1,62 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "mode": "newest",
- "day_index": 1,
+ "day_index": 2,
  "sources": {
   "bazos": {
-   "pages": 22,
-   "rows": 769,
+   "pages": 19,
+   "rows": 652,
    "errors": 0,
-   "newest_pages": 22,
-   "new": 111,
+   "newest_pages": 19,
+   "new": 83,
    "page_size": 40,
-   "seconds": 127,
+   "seconds": 119,
    "error_rate": 0.0
   },
   "nehnutelnosti": {
    "pages": 7,
-   "rows": 16,
+   "rows": 11,
    "errors": 0,
-   "new": 17,
+   "new": 12,
    "via": "reality.sk — Žilinský kraj, vytvorené najnovšie",
-   "seen": 151,
-   "seconds": 26,
+   "seen": 156,
+   "seconds": 25,
    "error_rate": 0.0
   },
   "topreality": {
-   "pages": 8,
-   "rows": 28,
-   "seen": 100,
+   "pages": 4,
+   "rows": 1,
+   "seen": 63,
    "errors": 0,
    "blocked": null,
    "capped": [],
-   "new": 28,
-   "seconds": 25,
+   "new": 1,
+   "seconds": 12,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-21T19:52:51+00:00",
- "active_listings": 57190,
- "seen_today": 30609,
- "new_today": 797,
+ "started_at": "2026-12-22T17:37:37+00:00",
+ "active_listings": 57036,
+ "seen_today": 31221,
+ "new_today": 626,
  "by_source_active": {
-  "bazos": 46039,
-  "nehnutelnosti": 55899,
-  "reality": 3143,
-  "topreality": 56419,
-  "zoznamrealit": 2553
+  "bazos": 46005,
+  "nehnutelnosti": 55719,
+  "reality": 3101,
+  "topreality": 56223,
+  "zoznamrealit": 2544
  },
- "written": 813,
- "new_rows": 221,
- "seconds": 185,
- "finished_at": "2026-12-21T19:55:56+00:00",
+ "written": 664,
+ "new_rows": 155,
+ "seconds": 162,
+ "finished_at": "2026-12-22T17:40:19+00:00",
  "chunks": 1,
  "problems": [],
  "info": [],
  "summary": [
-  "bazos: ok · 22 strán · 769 inzerátov · 0 potvrdených · chybovosť 0.0 % · 2.1 min",
-  "nehnutelnosti: ok · 7 strán · 16 inzerátov · 151 potvrdených · chybovosť 0.0 % · 0.4 min",
-  "topreality: ok · 8 strán · 28 inzerátov · 100 potvrdených · chybovosť 0.0 % · 0.4 min"
+  "bazos: ok · 19 strán · 652 inzerátov · 0 potvrdených · chybovosť 0.0 % · 2.0 min",
+  "nehnutelnosti: ok · 7 strán · 11 inzerátov · 156 potvrdených · chybovosť 0.0 % · 0.4 min",
+  "topreality: ok · 4 strán · 1 inzerátov · 63 potvrdených · chybovosť 0.0 % · 0.2 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-21T19:56:27+00:00",
- "trigger": "schedule"
+ "ok": true
 }
