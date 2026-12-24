@@ -847,36 +847,65 @@ def _dedup_key(obec, pt, dl, area, price):
     o = re.sub(r"[^a-z0-9]", "", (obec or "").lower())
     return (o, pt, dl, round((area or 0) / 10), round((price or 0) / 1000))
 
+INDEX_VERZIA = 2   # 24. 12. 2026: okres = úradný okres, obec samostatne (verzia 1 mala v stĺpci okres obec)
+
+
 def build_market_data(c, today):
+    """Cenový index + príležitosti → market-data.json (appka: tabuľky market_index a market_opportunities).
+    Index verzie 2 (vlastník 24. 12. 2026 — „okres“ v indexe bol v skutočnosti obec):
+      - riadok obce:   okres = úradný okres (okres_sk.urci, tvar appky), obec = obec; okres None = obec toho mena je
+                       vo viacerých okresoch a portál okres neuviedol (radšej prázdny ako zlý)
+      - súhrn okresu:  okres = úradný okres, obec None — medián zo VŠETKÝCH inzerátov okresu (nie medián mediánov obcí)
+      - Bratislava a Košice sú v appke jeden okres („Bratislava“ = Bratislava I–V, „Košice“ = Košice I–IV),
+        Košice-okolie je samostatný okres; mestské časti („Bratislava-Ružinov“) sú obce okresu Bratislava
+      - zahraničie („Zahraničie“) sa do indexu ani príležitostí nepočíta
+    Minimálne 3 inzeráty na riadok (obec aj okres)."""
     # LEN aktívne inzeráty (nezmazané, videné za ACTIVE_DAYS). Dovtedy sa mediány aj príležitosti
     # počítali zo VŠETKÝCH inzerátov, aké kedy boli videné — aj z mesiace mŕtvych a zmazaných
     # (151 z 300 príležitostí bolo naposledy videných 20. 9.).
     raw = c.execute(
-        "SELECT ptype,deal,obec,area_m2,price_eur,ppm2,first_seen,last_seen,first_price,url,title,source,okres FROM listings "
+        "SELECT ptype,deal,obec,area_m2,price_eur,ppm2,first_seen,last_seen,first_price,url,title,source,okres,kraj FROM listings "
         "WHERE ppm2 IS NOT NULL AND obec IS NOT NULL AND removed_at IS NULL AND last_seen >= date(?, ?) "
         "ORDER BY CASE source WHEN 'nehnutelnosti' THEN 0 WHEN 'topreality' THEN 1 WHEN 'reality' THEN 2 ELSE 3 END",
         (today, f"-{ACTIVE_DAYS} day")).fetchall()
     # ten istý inzerát na viacerých portáloch sa ráta raz (obec + typ + výmera ~10 m² + cena ~1 000 €)
     seen_k, rows = set(), []
-    cudzie = 0
+    cudzie = bez_okresu = 0
+    okk, okres_cache = portals.okres_kraj_map(), {}
     for r in raw:
         if okres_sk.zahranicny(r[10], r[2], r[12]):      # apartmán v Chorvátsku nepatrí do cien Námestova ani do príležitostí
             cudzie += 1; continue
+        kl = (r[2], r[12], r[13])                       # názov už prešiel kontrolou zahraničia → okres závisí len od obce, portálu, kraja
+        if kl not in okres_cache:
+            okres_cache[kl] = okres_sk.urci(r[2], r[12], None, r[13], okk)[0]
+        okres = okres_cache[kl]
+        if okres == okres_sk.ZAHRANICIE:
+            cudzie += 1; continue
         k = _dedup_key(r[2], r[0], r[1], r[3], r[4])
         if k in seen_k: continue
-        seen_k.add(k); rows.append(r[:12])
-    groups = {}
-    for pt, dl, obec, area, price, ppm2, fs, ls, fp, url, title, src in rows:
-        groups.setdefault((obec, pt, dl), []).append(ppm2)
-    index, med_by = [], {}
-    for (obec, pt, dl), vals in groups.items():
-        if len(vals) < 3: continue
+        seen_k.add(k); rows.append(r[:12] + (okres,))
+        bez_okresu += okres is None
+    groups, okresy = {}, {}
+    for pt, dl, obec, area, price, ppm2, fs, ls, fp, url, title, src, okres in rows:
+        groups.setdefault((okres, obec, pt, dl), []).append(ppm2)
+        if okres:
+            okresy.setdefault((okres, pt, dl), []).append(ppm2)
+
+    def riadok(okres, obec, pt, dl, vals):
         vals.sort(); med = statistics.median(vals)
-        med_by[(obec, pt, dl)] = med
-        index.append(dict(okres=obec, obec=None, ptype=pt, deal=dl, day=today,
-                          median=round(med, 1), p25=round(vals[len(vals)//4], 1), p75=round(vals[3*len(vals)//4], 1), cnt=len(vals)))
+        return med, dict(okres=okres, obec=obec, ptype=pt, deal=dl, day=today,
+                         median=round(med, 1), p25=round(vals[len(vals)//4], 1), p75=round(vals[3*len(vals)//4], 1), cnt=len(vals))
+    index, med_by = [], {}
+    for (okres, obec, pt, dl), vals in groups.items():
+        if len(vals) < 3: continue
+        med_by[(okres, obec, pt, dl)], x = riadok(okres, obec, pt, dl, vals)
+        index.append(x)
+    n_obce = len(index)
+    for (okres, pt, dl), vals in sorted(okresy.items()):
+        if len(vals) >= 3:
+            index.append(riadok(okres, None, pt, dl, vals)[1])
     opps = []
-    for pt, dl, obec, area, price, ppm2, fs, ls, fp, url, title, src in rows:
+    for pt, dl, obec, area, price, ppm2, fs, ls, fp, url, title, src, okres in rows:
         if dl in ("dopyt", "dopyt_najom"):
             continue                                   # dopyt „hľadám / kúpim" nie je ponuka
         if ls < today and (datetime.fromisoformat(today) - datetime.fromisoformat(ls)).days > 7:
@@ -885,7 +914,7 @@ def build_market_data(c, today):
         drop = round((fp - price) / fp * 100, 1) if fp and price and fp > price else 0
         try: dom = (datetime.fromisoformat(today) - datetime.fromisoformat(fs)).days if fs else 0
         except Exception: dom = 0
-        med = med_by.get((obec, pt, dl))
+        med = med_by.get((okres, obec, pt, dl))
         below = round((med - ppm2) / med * 100, 1) if med and ppm2 and ppm2 < med else 0
         # SANITY: extrémne below/drop alebo prinízka cena = takmer isto chyba parsovania /
         # nekomparovateľný inzerát (napr. 400 € za 500 m²) → signál ignoruj, aby nezaplavil radar.
@@ -898,12 +927,16 @@ def build_market_data(c, today):
         if below >= 15: flags.append("below")
         if flags and price_ok:
             opps.append(dict(source=src, ext_id=None, url=pii.public_url(src, url), title=pii.mask_text(title), ptype=pt, deal=dl,
-                             okres=obec, obec=obec, area=area, price=price, ppm2=ppm2,
+                             okres=okres, obec=obec, area=area, price=price, ppm2=ppm2,
                              first_seen=fs, last_seen=ls, dom=dom, drop_pct=drop, below_pct=below, flags=",".join(flags)))
     opps.sort(key=lambda o: (o["below_pct"] + o["drop_pct"]), reverse=True)
     return dict(generated=today, index=index, opportunities=opps[:300],
-                meta=dict(generated=today, counts=dict(listings=len(rows), index=len(index), opps=len(opps)),
-                          active_days=ACTIVE_DAYS, dedup_removed=len(raw) - len(rows) - cudzie, zahranicne=cudzie))
+                meta=dict(generated=today, counts=dict(listings=len(rows), index=len(index), opps=len(opps),
+                                                       index_obce=n_obce, index_okresy=len(index) - n_obce, bez_okresu=bez_okresu),
+                          active_days=ACTIVE_DAYS, dedup_removed=len(raw) - len(rows) - cudzie, zahranicne=cudzie,
+                          index_verzia=INDEX_VERZIA,
+                          index_popis="okres = úradný okres (tvar appky: Bratislava, Košice, Košice-okolie), obec samostatne; "
+                                      "obec = null je súhrn celého okresu; zahraničie sa nepočíta"))
 
 def notify_price_alerts(data, limit=10):
     """Telegram alert na NOVÉ cenové pohyby (pokles / výrazne pod mediánom).
