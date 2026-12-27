@@ -95,5 +95,8 @@
   "topreality: ok · 815 strán · 12146 inzerátov · 0 potvrdených · chybovosť 0.0 % · 38.7 min",
   "zoznamrealit: ok · 146 strán · 0 inzerátov · 763 potvrdených · chybovosť 0.0 % · 15.9 min"
  ],
- "ok": true
+ "ok": true,
+ "ingested": true,
+ "ingested_at": "2026-12-27T11:42:59+00:00",
+ "trigger": "schedule"
 }
