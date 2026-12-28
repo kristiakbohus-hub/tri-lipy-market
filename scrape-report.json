@@ -1,102 +1,103 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "mode": "rolling",
- "day_index": 0,
+ "day_index": 1,
  "sources": {
   "bazos": {
-   "pages": 126,
-   "rows": 4210,
+   "pages": 128,
+   "rows": 4264,
    "errors": 0,
-   "newest_pages": 16,
-   "new": 31,
+   "newest_pages": 17,
+   "new": 70,
    "page_size": 40,
-   "seconds": 809,
+   "seconds": 837,
    "error_rate": 0.0,
    "reverify": {
     "checked": 300,
-    "gone": 13,
-    "alive": 286,
-    "errors": 1
+    "gone": 3,
+    "alive": 297,
+    "errors": 0
    }
   },
   "nehnutelnosti": {
-   "pages": 533,
-   "rows": 13964,
+   "pages": 439,
+   "rows": 11247,
    "seen": 0,
    "errors": 0,
    "blocked": null,
-   "capped": [],
-   "seconds": 3041,
+   "capped": [
+    "Bratislava II/byty/predaj: 1124",
+    "Dunajská Streda/domy/predaj: 1101"
+   ],
+   "seconds": 2149,
    "error_rate": 0.0
   },
   "reality": {
-   "pages": 47,
-   "rows": 44,
+   "pages": 152,
+   "rows": 190,
    "errors": 0,
    "capped": [
-    "pozemky: 12319",
-    "domy: 14093",
-    "byty: 15708"
+    "pozemky: 12314",
+    "domy: 14092",
+    "byty: 15701"
    ],
-   "seen": 1001,
-   "new": 9,
-   "via_nehnutelnosti": 1001,
-   "seconds": 169,
+   "seen": 3396,
+   "new": 52,
+   "via_nehnutelnosti": 3396,
+   "seconds": 486,
    "error_rate": 0.0
   },
   "topreality": {
    "pages": 815,
-   "rows": 12146,
+   "rows": 12129,
    "seen": 0,
    "errors": 0,
    "blocked": null,
    "capped": [],
    "kraj_pages": 345,
-   "kraj_rows": 5467,
-   "seconds": 2322,
+   "kraj_rows": 5463,
+   "seconds": 1929,
    "error_rate": 0.0
   },
   "zoznamrealit": {
-   "pages": 146,
-   "rows": 0,
-   "seen": 763,
+   "pages": 145,
+   "rows": 3,
+   "seen": 752,
    "errors": 0,
    "blocked": null,
    "capped": [],
    "detail": 300,
    "kraj_pages": 75,
-   "kraj_new": 279,
-   "seconds": 957,
+   "kraj_new": 278,
+   "seconds": 848,
    "error_rate": 0.0
   }
  },
- "started_at": "2026-12-27T09:18:33+00:00",
- "active_listings": 55847,
- "seen_today": 32083,
- "new_today": 245,
+ "started_at": "2026-12-28T10:13:52+00:00",
+ "active_listings": 55580,
+ "seen_today": 31443,
+ "new_today": 387,
  "by_source_active": {
-  "bazos": 43745,
-  "nehnutelnosti": 54698,
-  "reality": 2712,
-  "topreality": 54865,
-  "zoznamrealit": 2494
+  "bazos": 43373,
+  "nehnutelnosti": 54184,
+  "reality": 2702,
+  "topreality": 54661,
+  "zoznamrealit": 2476
  },
- "seconds": 8356,
- "finished_at": "2026-12-27T11:37:48+00:00",
+ "seconds": 7245,
+ "finished_at": "2026-12-28T12:14:37+00:00",
  "chunks": 11,
  "problems": [],
  "info": [
+  "nehnutelnosti: portál ukáže len časť výsledkov — 2 hľadaní orezaných",
   "reality: portál ukáže len časť výsledkov — 3 hľadaní orezaných"
  ],
  "summary": [
-  "bazos: ok · 126 strán · 4210 inzerátov · 0 potvrdených · chybovosť 0.0 % · 13.5 min",
-  "nehnutelnosti: ok · 533 strán · 13964 inzerátov · 0 potvrdených · chybovosť 0.0 % · 50.7 min",
-  "reality: ok · 47 strán · 44 inzerátov · 1001 potvrdených · chybovosť 0.0 % · 2.8 min",
-  "topreality: ok · 815 strán · 12146 inzerátov · 0 potvrdených · chybovosť 0.0 % · 38.7 min",
-  "zoznamrealit: ok · 146 strán · 0 inzerátov · 763 potvrdených · chybovosť 0.0 % · 15.9 min"
+  "bazos: ok · 128 strán · 4264 inzerátov · 0 potvrdených · chybovosť 0.0 % · 13.9 min",
+  "nehnutelnosti: ok · 439 strán · 11247 inzerátov · 0 potvrdených · chybovosť 0.0 % · 35.8 min",
+  "reality: ok · 152 strán · 190 inzerátov · 3396 potvrdených · chybovosť 0.0 % · 8.1 min",
+  "topreality: ok · 815 strán · 12129 inzerátov · 0 potvrdených · chybovosť 0.0 % · 32.1 min",
+  "zoznamrealit: ok · 145 strán · 3 inzerátov · 752 potvrdených · chybovosť 0.0 % · 14.1 min"
  ],
- "ok": true,
- "ingested": true,
- "ingested_at": "2026-12-27T11:42:59+00:00",
- "trigger": "schedule"
+ "ok": true
 }
